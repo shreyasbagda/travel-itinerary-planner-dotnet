@@ -1,0 +1,104 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="TravelPlanner.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%: Page.Title %> - Travel Planner</title>
+
+    <!-- Icons and font -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Our own stylesheet -->
+    <%-- the ?v= number makes the browser pick up the stylesheet
+         again instead of using an old cached copy --%>
+    <link href="~/Content/site.css?v=3" rel="stylesheet" runat="server" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <!-- ================= NAVBAR (same on every page) ================= -->
+        <nav class="navbar">
+            <div class="container navbar-inner">
+
+                <a class="navbar-brand" href="Default.aspx">
+                    <i class="bi bi-geo-alt-fill"></i> Travel Planner
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="Default.aspx" class="<%= ActiveLink("Default.aspx") %>">Home</a></li>
+                    <li><a href="Destinations.aspx" class="<%= ActiveLink("Destinations.aspx") %>">Destinations</a></li>
+                    <li><a href="MyTrips.aspx" class="<%= ActiveLink("MyTrips.aspx") %>">My Trips</a></li>
+                    <li><a href="Favorites.aspx" class="<%= ActiveLink("Favorites.aspx") %>">Favorites</a></li>
+                    <li><a href="About.aspx" class="<%= ActiveLink("About.aspx") %>">About</a></li>
+                    <li><a href="Contact.aspx" class="<%= ActiveLink("Contact.aspx") %>">Contact</a></li>
+                </ul>
+
+                <%-- Shown when nobody is logged in --%>
+                <asp:PlaceHolder ID="phGuest" runat="server">
+                    <a href="Login.aspx" class="btn btn-outline btn-sm">Login</a>
+                    <a href="Register.aspx" class="btn btn-primary btn-sm">Register</a>
+                </asp:PlaceHolder>
+
+                <%-- Shown after login. The name comes from Session state. --%>
+                <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
+                    <a href="Profile.aspx" class="nav-user">
+                        <i class="bi bi-person-circle"></i>
+                        <asp:Literal ID="litUserName" runat="server"></asp:Literal>
+                    </a>
+                    <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn btn-outline btn-sm"
+                                    Text="Logout" OnClick="btnLogout_Click" />
+                </asp:PlaceHolder>
+
+            </div>
+        </nav>
+
+        <!-- ================= PAGE CONTENT ================= -->
+        <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+
+        <!-- ================= FOOTER (same on every page) ================= -->
+        <footer class="footer">
+            <div class="container">
+
+                <div class="footer-cols">
+
+                    <div class="footer-brand">
+                        <div class="name"><i class="bi bi-geo-alt-fill"></i> Travel Planner</div>
+                        <p>Plan your trips easily.</p>
+                    </div>
+
+                    <div>
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="Default.aspx">Home</a></li>
+                            <li><a href="Destinations.aspx">Destinations</a></li>
+                            <li><a href="MyTrips.aspx">My Trips</a></li>
+                            <li><a href="Favorites.aspx">Favorites</a></li>
+                            <li><a href="Profile.aspx">My Profile</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>Contact</h4>
+                        <ul>
+                            <li>support@travelplanner.com</li>
+                            <li>+91 98765 43210</li>
+                            <li>Ahmedabad, Gujarat, India</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <hr class="footer-divider" />
+                <p class="footer-copy">&copy; 2026 Travel Planner &mdash; ASP.NET College Project</p>
+
+            </div>
+        </footer>
+
+    </form>
+</body>
+</html>
