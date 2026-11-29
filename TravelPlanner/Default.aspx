@@ -7,7 +7,7 @@
     <section class="hero">
         <div class="container">
             <h1>Plan Your Perfect Trip</h1>
-            <p>Search destinations across India, plan your itinerary and manage your bookings &mdash; all in one place.</p>
+            <p>Search destinations across India, plan your itinerary and manage your saved trips &mdash; all in one place.</p>
 
             <div class="hero-search">
                 <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control"

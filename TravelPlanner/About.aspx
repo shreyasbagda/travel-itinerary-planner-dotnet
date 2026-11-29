@@ -14,18 +14,18 @@
 
             <p class="text-muted" style="max-width:860px; font-size:14px;">
                 Travel Planner is a web application that helps users discover popular Indian
-                destinations, plan trip itineraries and manage their bookings in one place.
+                destinations, plan daily itineraries and manage their saved trips in one place.
                 Users can search destinations like Goa, Manali, Jaipur, Udaipur, Mumbai and
-                Ahmedabad, view details such as ratings and estimated budgets, book trips with
-                travel dates and traveler counts, and keep track of favorites and upcoming trips.
+                Ahmedabad, view ratings and reference budgets, choose travel dates and traveler
+                counts, and generate fixed daily places with a cost estimate based on their group budget.
             </p>
 
             <br />
 
             <p class="text-muted" style="max-width:860px; font-size:14px;">
-                The purpose of this website is to demonstrate a complete database driven web
-                application: user registration and login, destination listing with search and
-                filters, trip booking with server side validation, and simple profile management.
+                The purpose of this website is to help travelers organize their time and estimate
+                spending before a trip. Save a plan, review it in My Trips and track its planned
+                dates. The website saves itineraries; it does not reserve hotels or tickets.
             </p>
 
             <br />
@@ -50,9 +50,9 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="feature-icon"><i class="bi bi-calendar-check"></i></div>
-                            <h3 style="font-size:16px; font-weight:600; margin-bottom:8px;">Plan &amp; Book Trips</h3>
+                            <h3 style="font-size:16px; font-weight:600; margin-bottom:8px;">Plan &amp; Save Trips</h3>
                             <p class="text-muted" style="font-size:13px;">
-                                Choose travel dates, number of travelers and confirm bookings easily.
+                                Choose dates, days, travelers and a budget, then save your daily itinerary.
                             </p>
                         </div>
                     </div>
@@ -64,7 +64,7 @@
                             <div class="feature-icon"><i class="bi bi-heart-fill"></i></div>
                             <h3 style="font-size:16px; font-weight:600; margin-bottom:8px;">Manage Favorites</h3>
                             <p class="text-muted" style="font-size:13px;">
-                                Save destinations you like and manage all your bookings in My Trips.
+                                Save destinations you like and manage your saved itineraries in My Trips.
                             </p>
                         </div>
                     </div>
