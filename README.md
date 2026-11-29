@@ -1,54 +1,55 @@
-# Travel Planner for CIE-2
+# Travel Itinerary Planner
 
-ASP.NET Web Forms, .NET Framework 4.8, C#, ADO.NET and SQL Server LocalDB.
+CE545 final-exam project using ASP.NET Web Forms, .NET Framework 4.8, C#, ADO.NET and SQL Server LocalDB.
 
-## Start here
+Choose a destination, travel date, 1-7 days, 1-6 travelers and a total group budget. The website generates fixed daily places and a Budget, Standard or Comfort estimate. Users can save the itinerary, reopen it from My Trips and cancel a future plan. It saves plans, not tickets or hotel reservations.
 
-1. Extract the entire folder. Keep a backup of any newer live App_Data database.
-2. Close the running site. Run TravelPlanner/Database/CreateDatabase.bat once.
-   The new setup creates a missing database or upgrades this folder's database
-   without dropping its existing rows. It adds ItineraryDays and PlannedBudget.
-3. Open TravelPlanner.sln in Visual Studio, rebuild, then press Ctrl+F5.
-4. Sample login: rahul.sharma@email.com / rahul123.
+## Run in Visual Studio
 
-Use the ASP.NET and web development workload, .NET Framework 4.8 targeting pack
-and SQL Server LocalDB. These are prerequisites, not installed by this project.
+1. Clone this repository or extract the complete source ZIP.
+2. Use Visual Studio with **ASP.NET and web development**, the **.NET Framework 4.8 targeting pack** and **SQL Server LocalDB**.
+3. Run `TravelPlanner/Database/CreateDatabase.bat`. It creates a missing database with sample data, or upgrades this copy without dropping existing rows.
+4. Open `TravelPlanner.sln`, rebuild, then press **Ctrl+F5**.
+5. Sample login: `rahul.sharma@email.com` / `rahul123`. These are fictitious demo credentials, not a real account.
 
-## Changes
+The local `.mdf` and `.ldf` files are deliberately excluded from Git. Your existing Desktop database stays on your PC. Fresh clones use the SQL setup scripts.
 
-- Fixed destination-specific morning/afternoon/evening places for 1-7 days.
-- User-entered whole-group budget selects Budget, Standard or Comfort allowances.
-- Automatic daily costs per person and estimated group total; no price inputs.
-- Accommodation is charged for nights only, with no stay charge on the last day.
-- C# validation rejects a budget below the minimum; transactional itinerary save.
-- My Trips links to the saved plan and displays start/end dates.
-- Trip ID is hidden from My Trips and the saved summary; database keys remain.
-- Upcoming before start; Ongoing through the last day; Completed afterward.
-- Cancelled stays cancelled. Cancellation is allowed only before the start date.
-- Legacy trips without itinerary days count as one-day trips for status.
-- Original images, navigation and unrelated pages retained.
+## Quick demonstration
 
-Status is calculated when the page loads, using the server's local date. It does
-not prove actual travel. The application saves plans, not tickets/hotel bookings.
-Existing destination card prices remain reference estimates only.
-The itinerary uses fixed project planning allowances, not live provider quotes.
-Travel to and from the destination is excluded. See Docs/Cost-Estimates.md.
+- Goa, 3 days, 2 travelers, a future date, group budget Rs. 20,000.
+- Fixed daily estimates per person: Rs. 3,000 + 3,000 + 1,500.
+- Total: Rs. 15,000. Remaining: Rs. 5,000. The final day has no overnight stay charge.
+- Budget Rs. 24,000 selects Standard, total Rs. 22,500. Budget Rs. 10,000 shows a Rs. 5,000 shortfall and prevents saving.
+- Save, reopen in My Trips, then cancel a future plan. Refresh to demonstrate persistence.
 
-## Study and explain
+Status follows the server's local date: Upcoming before the start, Ongoing through the final day, Completed afterward. Cancelled takes priority. Completed does not prove actual travel. Rates are project planning allowances; travel to/from the destination is excluded.
 
-Docs/Travel-Planner-Study-Guide.pdf is a 15-page guide for the entire website.
-The HTML version includes a clickable contents sidebar. It explains controls,
-HTML/CSS cards and Repeater, C# validation, status logic, schema, CRUD, OOP,
-state, a demonstration and 20 viva questions.
+## Files to explain in the viva
 
-CIE-2: connected layout 10 marks, database design 5, viva 5, from the supplied rubric.
-Record actual team contributions and follow the faculty's report/presentation format.
+| Topic | File |
+| --- | --- |
+| Shared layout | `TravelPlanner/Site.Master` |
+| Form events, input validation | `TravelPlanner/TripPlanner.aspx.cs` |
+| Fixed routes, prices and status | `TravelPlanner/Code/Itinerary.cs` |
+| SQL transaction: save trip + days | `TravelPlanner/Code/ItineraryData.cs` |
+| Connection and SQL parameters | `TravelPlanner/Code/Database.cs` |
+| Session login state | `TravelPlanner/Code/Helper.cs` |
+| Inheritance and overridden method | `TravelPlanner/Code/Models.cs` |
 
-## Verification
+Cards are HTML/CSS. `asp:Repeater` repeats their markup; there is no `asp:Card` in this project. Collections use `List<T>`. `User` inherits from abstract `Person` and overrides `GetDisplayName`.
 
-The solution and ASP.NET page markup compiled successfully. 60 pure C# checks
-passed. SQL LocalDB and IIS could not run in the restricted build session, so
-database integration must be checked locally. See Docs/Verification.md.
+## Exam notes and verification
 
-The original demo account system is unchanged and is not production security.
-The database files are from the ZIP provided, not a later running project copy.
+- **Start with `Docs/NET-Final-Viva-Guide.pdf`: six pages, 41 simple questions covering .NET theory and this website.** Its HTML version opens offline and has topic search.
+- `Docs/Travel-Planner-Final-Exam-Guide.pdf`: rubric map, live demonstration and short viva answers.
+- `Docs/GitHub-Quick-Guide.md`: how to show commits and explain version control.
+- `Docs/Travel-Planner-Simple-Viva.pdf`: earlier two-page question sheet; the same website concepts still apply.
+- `Docs/Verification.md`: current final verification. The older CIE-2 study guide records the earlier implementation stage.
+
+On 29 November 2026 the solution built, 60 C# checks passed, and 34 HTTP flow checks passed against a separate SQL LocalDB database under IIS Express. A further check confirmed that the saved itinerary and cancellation survived an IIS restart and fresh login. See the verification report for scope and limits.
+
+## Version history and limits
+
+Git tracking began during final preparation on 29 November 2026. The first commit imports the already-developed project; later commits record real final changes. It is not a record of the earlier development period.
+
+This is a local academic demo. Existing demo passwords are stored in plain text; use only sample data and do not deploy this account system publicly. Saved itineraries cannot yet be edited/deleted. CRUD is demonstrated across the website by trip creation/reading, profile/cancellation updates and favorite deletion. Keep a backup before future changes.

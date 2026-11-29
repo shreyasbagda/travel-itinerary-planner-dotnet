@@ -1,39 +1,24 @@
-# Verification of this update
+# Final verification - 29 November 2026
+
+Tests ran on a separate copy under IIS Express at localhost:44308 with a fresh SQL Server LocalDB database. The user's Desktop database and site at port 44301 were not used for test writes.
 
 ## Passed
 
 - MSBuild compiled the .NET Framework 4.8 solution.
-- aspnet_compiler compiled all ASPX/Master markup with the updated assembly.
-- 60 compiled C# checks passed for fixed totals, tier thresholds, all destination
-  routes, one-day/no-final-night costs, invalid input, day limits, status
-  boundaries, cancellation priority, legacy trips and a year boundary.
-  See Tests/ItineraryTests.cs.
-- All 8 original JPG files match the supplied ZIP byte for byte.
-- All 15 PDF pages were rendered and visually inspected.
+- 60 compiled C# checks passed for rates, budget thresholds, routes, invalid values and status boundaries. See `Tests/ItineraryTests.cs`.
+- Fresh setup created the database from the checked-in SQL scripts.
+- 34 HTTP flow checks passed against actual ASP.NET pages and SQL. See `Tests/Final-Website-Checks.json`.
+- A separate check verified that a saved three-day itinerary and its cancellation survived an IIS restart and fresh login.
+- Re-running setup on the existing test database succeeded; saved data was checked again afterward.
 
-## Not verified in this environment
+The 34 flow checks cover Home/About wording, guest redirection, registration, session login, search, details, favorites insertion/deletion, profile update/reload, fixed days, total/last-night costs, Standard selection, insufficient/negative budget, past date, saved day rows, hidden Trip ID, My Trips, ownership checks, new-session persistence, cancellation, contact validation/save and logout.
 
-- SQL schema migration, fresh database setup, actual saved-plan round trip,
-  session/ownership flows and cancellation through a running database.
-- Full website execution under IIS Express. LocalDB registry access and
-  IIS startup were unavailable in the restricted session.
+## Scope and limits
 
-These limitations do not represent a successful database integration test.
+This is not a full security, browser-compatibility or concurrency audit. Inherited authentication stores plain-text demo passwords and uses basic email validation. Saved-itinerary editing/deletion is not implemented. Actual travel and live provider prices are not verified.
 
-## Run locally after setup
+The October CIE-2 study guide records the earlier stage, when runtime access was unavailable. This final report supersedes that runtime-testing limitation.
 
-1. Use CreateDatabase.bat, rebuild, and launch from Visual Studio.
-2. Sign in. Generate Goa for three days, two travelers and a 20000 group budget.
-3. Confirm Budget style, daily per-person costs 3000, 3000, 1500; total 15000.
-4. Save and reopen from My Trips. Confirm every activity and cost persisted.
-5. Try an empty, negative, non-number or over-precise budget and a past date.
-6. Change destination/day count after generating; the fixed plan must regenerate.
-7. Set budget to 24000: Standard total 22500. Set 30000: Comfort total 30000.
-8. Lower budget to 10000: minimum 15000, shortfall 5000, saving disabled/rejected.
-9. Cancel a future plan, refresh, and confirm Cancelled is retained.
-10. Sign in as a second user. Another user's itinerary URL must redirect to My Trips.
-11. Check existing old trips; they have no invented activities and count as one day.
-12. Run setup again and verify existing records remain intact.
-13. Confirm no Trip ID is displayed in My Trips or the saved-trip summary.
+## Rehearse before the exam
 
-The included test program exercises dates without changing the computer clock.
+Use sample data and a future date. Goa, three days, two travelers, Rs. 20,000 budget gives Rs. 15,000 total. Rs. 24,000 selects Standard at Rs. 22,500. Rs. 10,000 shows a Rs. 5,000 shortfall. Save, reopen, sign out/in, cancel a future trip, update a profile and add/remove a favorite.

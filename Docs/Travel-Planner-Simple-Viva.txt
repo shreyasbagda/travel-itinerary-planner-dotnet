@@ -1,0 +1,85 @@
+TRAVEL PLANNER - SIMPLE VIVA QUESTIONS
+CE545 / CIE-2
+
+20-second introduction
+Our website helps users plan a trip with fixed daily places and an automatic cost estimate. Users can save the plan and track its date-based status in My Trips.
+
+The website and itinerary
+
+1. What is the purpose of this website?
+It helps users choose a destination, plan each day and estimate the trip cost within their budget.
+
+2. What are its main features?
+Destination search, login, favorites, fixed day-by-day plans, cost estimates and My Trips.
+
+3. Which technologies are used?
+ASP.NET Web Forms, C#, HTML, CSS, ADO.NET and SQL Server LocalDB. The project targets .NET Framework 4.8.
+
+4. Does it book hotels or tickets?
+No. It saves a travel plan. It does not make reservations or take payments.
+
+5. What does the user enter?
+Destination, start date, number of days, number of travelers and the total group budget.
+
+6. Where do the daily places come from?
+They come from fixed destination-wise lists in Itinerary.cs. Users cannot edit the daily places or costs.
+
+7. How is the estimated total calculated?
+Add all daily costs per person, then multiply by the number of travelers. Costs include stay, food, local travel and sightseeing.
+
+8. How does the budget affect the estimate?
+C# chooses the highest affordable level: Budget at 1x, Standard at 1.5x or Comfort at 2x the base rates. These are planning estimates.
+
+9. Why does the last day cost less?
+There is no overnight stay after the last day. A three-day trip has two nights; a one-day trip has no stay charge.
+
+10. What happens if the budget is too low?
+The page shows the minimum amount and shortfall. Save is disabled, and C# also rejects the save.
+
+11. How is trip status decided?
+Before the start: Upcoming. From start through end date: Ongoing. After the end: Completed. This follows dates, not proof of travel.
+
+12. When can a trip be cancelled?
+Only the owner can cancel it before its start date. Cancelled stays Cancelled, even after the planned end date.
+
+Goa example: 3 days, 2 travelers, Rs. 20,000 group budget. Daily cost per person = Rs. 3,000 + 3,000 + 1,500. Total = Rs. 15,000; remaining = Rs. 5,000. Travel to the destination is excluded.
+
+Simple .NET and database answers
+
+13. What are .aspx and .aspx.cs files?
+.aspx contains the page markup and controls. .aspx.cs contains C# events, validation and page logic.
+
+14. What is Site.Master?
+It holds the shared header, navigation and footer. Each page places its own content inside the master layout.
+
+15. Which ASP.NET controls are used?
+TextBox for input, DropDownList for choices, Button for actions, Label/Literal for output, Panel for sections and Repeater for lists.
+
+16. Which .NET card is used?
+The cards are HTML div elements styled with CSS. This project does not use an asp:Card control.
+
+17. What does Repeater do?
+It repeats an ItemTemplate for each item in a list. DataBind displays the data; Eval reads a field such as DayNumber.
+
+18. Why is validation written in C#?
+It checks input on the server before saving. Examples: valid dates, positive budget, 1-7 days and 1-6 travelers.
+
+19. What are Session and ViewState?
+Session remembers the signed-in user across pages. ViewState keeps page control state during postbacks, such as selected values.
+
+20. Which tables store an itinerary?
+Bookings stores the trip; ItineraryDays stores its days. Users and Destinations are linked to Bookings. Trip ID is hidden only in the display.
+
+21. What are primary and foreign keys?
+A primary key identifies a row. A foreign key links tables. Each day has a BookingId foreign key, so one trip can have many days.
+
+22. Where is CRUD used?
+Create: save a trip. Read: view My Trips. Update: cancel a trip or edit a profile. Delete: remove a favorite. Cancel does not delete the trip.
+
+23. How is a plan saved safely?
+A transaction saves the trip and all days together, or rolls back on failure. SQL parameters keep input values separate from SQL commands.
+
+24. Which OOP concepts are used?
+User inherits from abstract Person and overrides GetDisplayName. This shows inheritance, abstraction and polymorphism. Lists hold multiple itinerary days.
+
+Why a separate day table? One row per day avoids Day1, Day2 and Day3 columns. Shared trip details are stored once in Bookings.

@@ -1,0 +1,37 @@
+TRAVEL ITINERARY PLANNER - FINAL EXAM
+
+OPEN THE WEBSITE
+1. Extract this entire ZIP to a normal folder on your computer.
+2. Double-click TravelPlanner/Database/CreateDatabase.bat.
+3. Open TravelPlanner.sln in Visual Studio.
+4. Choose Build > Rebuild Solution, then press Ctrl+F5.
+
+Required: Visual Studio with ASP.NET and web development,
+.NET Framework 4.8 targeting pack, and SQL Server LocalDB.
+
+Sample login: rahul.sharma@email.com / rahul123
+These are fictional demonstration credentials.
+
+START REVISION HERE
+Docs/NET-Final-Viva-Guide.pdf
+Six pages, 41 short questions about .NET and your own website.
+
+Docs/NET-Final-Viva-Guide.html
+The same guide with topic search; double-click to read offline.
+
+Docs/Travel-Planner-Final-Exam-Guide.pdf
+Three pages covering the marking scheme and live demonstration.
+
+YOUR PRIVATE GITHUB REPOSITORY
+https://github.com/shreyasbagda/travel-itinerary-planner-dotnet
+Sign in to your GitHub account to open it. The website itself runs
+through Visual Studio; GitHub stores the source and version history.
+
+ABOUT THE DATABASE
+This package contains the full website source, original images and
+database setup scripts. Your personal database files and compiled
+program files are excluded. A new copy creates sample data.
+Your existing accounts and plans remain in the Desktop project.
+
+The setup script does not drop existing data. Run it only inside the
+project copy you intend to use. See README.md for full instructions.

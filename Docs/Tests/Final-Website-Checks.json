@@ -1,0 +1,138 @@
+[
+  {
+    "check": "Home describes saved trips",
+    "passed": true
+  },
+  {
+    "check": "About explains itinerary purpose",
+    "passed": true
+  },
+  {
+    "check": "Guest is redirected to Login",
+    "passed": true
+  },
+  {
+    "check": "Registration requires fields",
+    "passed": true
+  },
+  {
+    "check": "Register creates account and starts session",
+    "passed": true
+  },
+  {
+    "check": "Destination search returns Goa",
+    "passed": true
+  },
+  {
+    "check": "Destination details loads Goa",
+    "passed": true
+  },
+  {
+    "check": "Add favorite saves successfully",
+    "passed": true
+  },
+  {
+    "check": "Favorite appears on Favorites page",
+    "passed": true
+  },
+  {
+    "check": "Remove favorite deletes the relationship",
+    "passed": true
+  },
+  {
+    "check": "Profile update succeeds",
+    "passed": true
+  },
+  {
+    "check": "Profile update persists on reload",
+    "passed": true
+  },
+  {
+    "check": "Generate three fixed day cards",
+    "passed": true
+  },
+  {
+    "check": "Goa Budget total is 15000",
+    "passed": true
+  },
+  {
+    "check": "Daily places and costs are read only",
+    "passed": true
+  },
+  {
+    "check": "Final day has no stay cost",
+    "passed": true
+  },
+  {
+    "check": "AutoPostBack selects Standard total 22500",
+    "passed": true
+  },
+  {
+    "check": "Insufficient budget shows shortfall",
+    "passed": true
+  },
+  {
+    "check": "Negative budget rejected in C#",
+    "passed": true
+  },
+  {
+    "check": "Past start date rejected in C#",
+    "passed": true
+  },
+  {
+    "check": "Save redirects to saved itinerary",
+    "passed": true
+  },
+  {
+    "check": "Saved plan reads all three days from SQL",
+    "passed": true
+  },
+  {
+    "check": "Saved places match generated places",
+    "passed": true
+  },
+  {
+    "check": "Saved total is 15000",
+    "passed": true
+  },
+  {
+    "check": "Saved summary hides Trip ID",
+    "passed": true
+  },
+  {
+    "check": "My Trips lists saved itinerary as Upcoming",
+    "passed": true
+  },
+  {
+    "check": "My Trips hides ID column",
+    "passed": true
+  },
+  {
+    "check": "Another user cannot view this itinerary",
+    "passed": true
+  },
+  {
+    "check": "Saved itinerary survives a new login session",
+    "passed": true
+  },
+  {
+    "check": "Cancel updates a future trip",
+    "passed": true
+  },
+  {
+    "check": "Cancelled status persists in saved itinerary",
+    "passed": true
+  },
+  {
+    "check": "Contact form validates required fields",
+    "passed": true
+  },
+  {
+    "check": "Contact form saves test message",
+    "passed": true
+  },
+  {
+    "check": "Logout clears access to protected pages",
+    "passed": true
+  }
+]
