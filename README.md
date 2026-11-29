@@ -50,6 +50,8 @@ On 29 November 2026 the solution built, 60 C# checks passed, and 34 HTTP flow ch
 
 ## Version history and limits
 
-Git tracking began during final preparation on 29 November 2026. The first commit imports the already-developed project; later commits record real final changes. It is not a record of the earlier development period.
+The project owner dates the original version to **8 October 2026**. Its original source files are preserved on [`original-snapshot-2026-10-08`](https://github.com/shreyasbagda/travel-itinerary-planner-dotnet/tree/original-snapshot-2026-10-08) and linked into the current history. That snapshot uses the owner-reported date as its author date; midnight is a date-only placeholder because no time was supplied. Its committer date records the actual import on **29 November 2026**.
+
+Git tracking and GitHub uploading began during final preparation on 29 November. The later commits retain their actual dates. The October snapshot documents an earlier source version; it does not claim GitHub activity or continuous version tracking during October. See `Docs/GitHub-Quick-Guide.md` for the timeline.
 
 This is a local academic demo. Existing demo passwords are stored in plain text; use only sample data and do not deploy this account system publicly. Saved itineraries cannot yet be edited/deleted. CRUD is demonstrated across the website by trip creation/reading, profile/cancellation updates and favorite deletion. Keep a backup before future changes.
