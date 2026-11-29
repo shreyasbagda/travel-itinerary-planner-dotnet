@@ -1,0 +1,61 @@
+PASS: Before start
+PASS: Start day inclusive
+PASS: Last day inclusive
+PASS: After final day
+PASS: Cancelled stays cancelled
+PASS: Legacy trip lasts one day
+PASS: Legacy completion
+PASS: Dates correct a stale seeded status
+PASS: Year crossing
+PASS: Goa fixed budget estimate
+PASS: Daily costs include two nights only
+PASS: Last day no hotel charge
+PASS: Fixed Goa route
+PASS: Below Standard threshold
+PASS: Standard threshold inclusive
+PASS: Standard selected within budget
+PASS: Below Comfort threshold
+PASS: Comfort threshold inclusive
+PASS: Large budget does not inflate price indefinitely
+PASS: Low budget does not invent cheaper rates
+PASS: Cannot save below minimum
+PASS: Can save at exact minimum
+PASS: One-day trip has no hotel night
+PASS: Independent regenerated quotes
+PASS: Goa full seven-day route
+PASS: Goa places and cost breakdown
+PASS: Goa saved-plan validity
+PASS: Goa final day has no stay charge
+PASS: Manali full seven-day route
+PASS: Manali places and cost breakdown
+PASS: Manali saved-plan validity
+PASS: Manali final day has no stay charge
+PASS: Jaipur full seven-day route
+PASS: Jaipur places and cost breakdown
+PASS: Jaipur saved-plan validity
+PASS: Jaipur final day has no stay charge
+PASS: Udaipur full seven-day route
+PASS: Udaipur places and cost breakdown
+PASS: Udaipur saved-plan validity
+PASS: Udaipur final day has no stay charge
+PASS: Mumbai full seven-day route
+PASS: Mumbai places and cost breakdown
+PASS: Mumbai saved-plan validity
+PASS: Mumbai final day has no stay charge
+PASS: Ahmedabad full seven-day route
+PASS: Ahmedabad places and cost breakdown
+PASS: Ahmedabad saved-plan validity
+PASS: Ahmedabad final day has no stay charge
+PASS: Zero days rejected
+PASS: Eight days rejected
+PASS: Zero travelers rejected
+PASS: Seven travelers rejected
+PASS: Zero budget rejected
+PASS: Negative budget rejected
+PASS: Budget cap
+PASS: Budget precision
+PASS: Unsupported city rejected
+PASS: Past date rejected
+PASS: Distant date rejected
+PASS: Empty plan rejected
+Passed 60 checks.

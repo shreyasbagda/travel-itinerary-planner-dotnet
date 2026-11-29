@@ -1,0 +1,23 @@
+# Visual Studio and generated output
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.exe
+*.pdb
+
+# Keep local accounts and saved trips on this computer.
+*.mdf
+*.ldf
+*.bak
+*.log
+
+# Local credentials and temporary files
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.tmp
+__pycache__/
