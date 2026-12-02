@@ -1,6 +1,19 @@
 # Travel stamps · dotnet edition
 
-**Simulated Git history for entertainment.** All 300 entries use fictional author identities and timestamps on 2 October 2026. Each player collects 100 stamps. These entries do not represent project work or GitHub profile contributions.
+## Commit counts by user
+
+These counts come from the generated Git history dated 2 October 2026. They do not count toward GitHub contributions.
+
+| User | Commits |
+|---|---:|
+| @shreyasbagda | 100 |
+| @jayrajpadhiyar | 100 |
+| @jdhaduk376-jeet | 100 |
+| **Total** | **300** |
+
+<details>
+<summary>Import instructions and full log</summary>
+
 
 [Download the Git import file](./history.fi) using Download raw file. To inspect the commits locally, run these commands in Git Bash from the download folder, using a new directory.
 
@@ -9,7 +22,7 @@ mkdir dotnet-stamps && git init -b demo dotnet-stamps && git -C dotnet-stamps fa
 git -C dotnet-stamps shortlog -sn demo
 ```
 
-| Entry | IST | Player | Stamp | Demo commit |
+| Entry | IST | Player | Stamp | Commit ID |
 |---:|---|---|---:|---|
 | 1 | 09:00 | shreyasbagda | 1 | 4c3e806 |
 | 2 | 09:02 | jayrajpadhiyar | 1 | a903258 |
@@ -311,3 +324,5 @@ git -C dotnet-stamps shortlog -sn demo
 | 298 | 18:54 | shreyasbagda | 100 | 0509683 |
 | 299 | 18:56 | jayrajpadhiyar | 100 | 97a929d |
 | 300 | 18:58 | jdhaduk376-jeet | 100 | 2f8d160 |
+
+</details>
